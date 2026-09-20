@@ -4,168 +4,127 @@
     box-sizing: border-box;
 }
 
-:root {
-    --pink-400: hsl(0, 36%, 70%);
-    --red-500: hsl(0, 93%, 68%);
-    --gray-900: hsl(0, 6%, 24%);
-    --gradient: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 74%));
-}
-
 body {
     font-family: 'Josefin Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
 main {
     display: flex;
     flex-direction: column;
-    max-width: 1440px;
-    margin: 0 auto;
 }
 
 .image {
-    order: -1;
-    width: 100%;
-}
-
-.image img {
-    width: 100%;
-    display: block;
+  background-image: url("./images/hero-mobile.jpg");
+  background-size: cover;
+  background-position: center;
+  height: 400px;
 }
 
 .information {
-    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 25px;
 }
 
 .logo {
     width: 140px;
-    margin-bottom: 2.5rem;
 }
 
 h1 {
     font-size: 2.5rem;
     font-weight: 300;
-    margin-bottom: 1rem;
     letter-spacing: 1rem;
-    color: var(--pink-400);
+    color: #ce9797;
     line-height: 1.1;
 }
 
 span {
-    display: block;
-    color: var(--gray-900);
+    color: black;
     font-weight: 600;
 }
 
 p {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.6;
-    color: var(--pink-400);
-    margin-bottom: 2rem;
-}
-
-form {
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: nowrap;
-    width: 100%;
-}
-
-.input-group {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+    color: #ce9797;
 }
 
 .input-wrapper {
+    width: 100%;
+    display: flex;
     position: relative;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 
 input {
     width: 100%;
-    padding: 1rem 3rem 1rem 1.5rem;
+    padding: 15px 30px;
     border: 1px solid #cacaca;
     border-radius: 30px;
-    font-size: 14px;
-    min-width: 0;
-    font-family: inherit;
 }
 
 input::placeholder {
-    color: var(--pink-400);
-    opacity: 0.6;
+    color: #ce9797;
 }
 
-.icon-error {
+.error {
     display: none;
-    position: absolute;
-    top: 50%;
-    right: 7rem;
-    transform: translateY(-50%);
-    width: 20px;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
 }
 
 .error-message {
+    color: red;
+    font-size: 1rem;
+}
+
+.success {
     display: none;
-    color: var(--red-500);
-    font-size: 0.75rem;
-    font-style: italic;
-    margin-top: 0.75rem;
-    margin-left: 1.5rem;
+}
+
+.success-message {
+    color: green;
+    font-size: 1rem;
 }
 
 .btn-submit {
-    background: var(--gradient);
+    background: linear-gradient(135deg, #f8bfbf, #ee8c8c);
     border: none;
     width: 90px;
-    height: 50px;
-    margin-left: -90px;
+    height: 100%;
     border-radius: 30px;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 2;
-}
-
-.btn-submit:hover {
-    box-shadow: 1px 7px 15px 1px hsla(0, 88%, 29%, 0.404);
-}
-
-form.has-error input {
-    border-color: var(--red-500);
-    color: var(--red-500);
-}
-
-form.has-error .icon-error {
-    display: block;
-}
-
-form.has-error .error-message {
-    display: block;
+    position: absolute;
+    right: 0;
 }
 
 @media (min-width: 900px) {
     main {
         flex-direction: row;
-        align-items: stretch;
+        gap: 25px;
     }
 
     .image {
-        order: 0;
-        flex: 1;
+        background-image: url("./images/hero-desktop.jpg");
+        width: 100%;
+        height: auto;
     }
-
-    .image img {
-        height: 100%;
-        object-fit: cover;
-    }
-
+    
     .information {
-        flex: 1;
-        padding: 4rem 19rem 4rem 10rem;
         display: flex;
         flex-direction: column;
     }
